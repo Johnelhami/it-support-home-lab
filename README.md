@@ -11,6 +11,7 @@ Hands-on labs built on a Windows 11 laptop with Oracle VirtualBox to practise fi
 | [Lab 01](lab-01-ubuntu-basics/) | Ubuntu VM basics | Users and groups, file permissions, IP/DNS checks, traceroute, lab documentation | Complete |
 | [Lab 02](lab-02-ubuntu-services/) | Services, SSH and firewall | SSH key login and hardening, UFW firewall, systemd services, log analysis | Complete |
 | [Lab 03](lab-03-openwrt-router/) | Virtual router network | OpenWrt router, DHCP and static leases, local DNS, isolated guest network, firewall rules, 3 troubleshooting tickets | In progress |
+| [Lab 04](lab-04-active-directory/) | Active Directory domain controller | Server Core, AD DS, new forest and domain, OU, users and groups, PowerShell administration | In progress |
 
 Status is updated only when the evidence (screenshots and command output) is in the repository.
 
