@@ -103,6 +103,20 @@ Enable-ADAccount john
 
 Why three commands: in Active Directory an account, its password and its enabled state are separate properties. Learning that early saves confusion later, because a disabled account looks exactly like a wrong password to the person trying to log in.
 
+### The name came out wrong
+
+`Get-ADUser john` showed the account's name as `-NameJohn ELHAMI`. The space before `-Name` had been eaten, so the parameter name was swallowed into the value and became part of the account name.
+
+Renaming it needed the object's existing distinguished name, because `-Identity john` looks an object up by its name, and its name was the broken one:
+
+```powershell
+$dn=(Get-ADUser john).DistinguishedName
+$nn="John ELHAMI"
+Rename-ADObject $dn $nn
+```
+
+Three short lines, no switches to break. `Get-ADUser john` then showed `CN=John Elhami,OU=Staff,DC=lab,DC=local`, which is the name the object keeps: Active Directory tidied the capitalisation to John Elhami.
+
 ## Step 8: Create the group and put the user in it
 
 ```powershell
@@ -138,7 +152,10 @@ Server Core has no Server Manager, no desktop and no graphical tools. Every job 
 - Type the first few letters and press **Tab** to let PowerShell complete cmdlet names.
 - If a command has mandatory parameters, run it with no switches at all (`New-ADGroup StaffTeam`) and answer the prompts it asks. Fewer typed switches, fewer chances to mistype.
 
-**3. `Add-ADGroupMember` said the group was not there.**
+**3. The user's name came out as `-NameJohn ELHAMI`.**
+The first `New-ADUser` lost the space before `-Name`, so the parameter name ended up inside the value and became part of the account name. `Rename-ADObject -Identity john` then failed with `ADIdentityNotFoundException`, because `-Identity` resolves an object by its name and `john` was not the name. The fix was to pass the object's existing distinguished name instead, captured first with `(Get-ADUser john).DistinguishedName`.
+
+**4. `Add-ADGroupMember` said the group was not there.**
 The earlier `New-ADGroup` had not finished; the next command was typed while PowerShell was still asking for `GroupScope`. Fixed by checking with `Get-ADGroup StaffTeam`, recreating the group, waiting for the prompt to come back, and then adding the member.
 
 ## What I learned
@@ -149,15 +166,13 @@ The earlier `New-ADGroup` had not finished; the next command was typed while Pow
 - An OU is where rules land. A group is what grants access. Beginners put a user in a folder and expect access; that is not how it works.
 - Tab completion and PowerShell's own prompts are the fastest way around a keyboard that fights you.
 
-## Screenshots
+## Evidence
 
-In `lab-04-active-directory/screenshots/`:
+All three screenshots sit next to this file, in `lab-04-active-directory/`:
 
-- `01-server-core-no-desktop.png`: `servermanager` not recognised, proving it is Server Core.
-- `02-install-addsforest.png`: the promotion running and the domain name prompt.
-- `03-domain-created.png`: `Get-ADDomain` output for lab.local.
-- `04-staff-ou-and-user.png`: `Get-ADUser john` with `Enabled: True` and the Staff OU in the distinguished name.
-- `05-group-and-member.png`: `Get-ADGroup StaffTeam` and the `Add-ADGroupMember` line with no error.
+- `01-domain.png`: `Get-ADDomain` for lab.local.
+- `02-ou.png`: `Get-ADOrganizationalUnit` for the Staff OU.
+- `03-user-group-membership.png`: `Get-ADUser john`, `Get-ADGroup StaffTeam` and `Get-ADGroupMember StaffTeam` on one screen.
 
 ## Next
 
