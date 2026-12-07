@@ -170,9 +170,9 @@ The earlier `New-ADGroup` had not finished; the next command was typed while Pow
 
 All three screenshots sit next to this file, in `lab-04-active-directory/`:
 
-- `01-domain.png`: `Get-ADDomain` for lab.local.
-- `02-ou.png`: `Get-ADOrganizationalUnit` for the Staff OU.
-- `03-user-group-membership.png`: `Get-ADUser john`, `Get-ADGroup StaffTeam` and `Get-ADGroupMember StaffTeam` on one screen.
+- `01-domain.png.jpeg`: `Get-ADDomain` for lab.local.
+- `02-ou.png.jpeg`: `Get-ADOrganizationalUnit` for the Staff OU.
+- `03-user-group-membership.jpeg`: `Get-ADUser john`, `Get-ADGroup StaffTeam` and `Get-ADGroupMember StaffTeam` on one screen.
 
 ## Next
 
